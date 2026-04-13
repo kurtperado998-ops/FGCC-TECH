@@ -1,0 +1,128 @@
+:root {
+    /* FGCC Media "Master Suite" Palette */
+    --bg-color: #030806;
+    --card-bg: #09130e;
+    --card-bg-hover: #0f1f17;
+    --text-primary: #e6f4ed;
+    --text-secondary: #7fa48d;
+    --accent-main: #10b981;  /* Emerald */
+    --accent-live: #fbbf24;  /* Amber for Saturday/Sunday Ops */
+    --accent-dim: rgba(16, 185, 129, 0.1);
+    --border-color: #162a20;
+    
+    /* Labels */
+    --priority-high: #ef4444;
+    --priority-high-bg: rgba(239, 68, 68, 0.1);
+    --priority-med: #f59e0b;
+    --priority-med-bg: rgba(245, 158, 11, 0.1);
+    --priority-low: #3b82f6;
+    --priority-low-bg: rgba(59, 130, 246, 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-primary); padding: 1.5rem; overflow-x: hidden; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-main); }
+
+/* Header */
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+.header h1 { font-size: 1.5rem; color: var(--accent-main); display: flex; align-items: center; gap: 0.75rem; letter-spacing: -0.5px; }
+.header-right { display: flex; align-items: center; gap: 1rem; }
+
+/* Grid Layout - The War Room Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+/* Card Styling */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover { border-color: var(--accent-main); background-color: var(--card-bg-hover); transform: translateY(-2px); }
+
+/* Live Pulsing Glow for Sunday Ops */
+.card-live { border-color: var(--accent-live); border-width: 1.5px; box-shadow: 0 0 15px rgba(251, 191, 36, 0.05); }
+.card-live h2 { color: var(--accent-live); }
+
+.card h2 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card h2 i { font-size: 1rem; }
+
+.content { flex-grow: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.scroll-content { max-height: 220px; overflow-y: auto; padding-right: 0.25rem; }
+
+/* Input Styling */
+.input-wrap { display: flex; gap: 0.4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.input-wrap input, .input-wrap select, .input-wrap button { 
+    background: var(--bg-color); border: 1px solid var(--border-color); 
+    color: var(--text-primary); font-size: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 6px; outline: none; transition: 0.2s;
+}
+.input-wrap input:focus, .input-wrap select:focus { border-color: var(--accent-main); }
+.input-wrap button { background: var(--accent-main); color: var(--bg-color); border: none; cursor: pointer; font-weight: 700; }
+.input-wrap button:hover { opacity: 0.9; transform: scale(1.05); }
+
+/* List Items */
+.list-item { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.75rem; background: rgba(255,255,255,0.02); border-radius: 6px; font-size: 0.85rem; margin-bottom: 0.25rem; border-bottom: 1px solid rgba(255,255,255,0.02); }
+.list-item:hover { background: rgba(255,255,255,0.05); }
+.list-item i.del { font-size: 0.75rem; color: var(--text-secondary); cursor: pointer; transition: 0.2s; opacity: 0.5; }
+.list-item i.del:hover { color: #ef4444; opacity: 1; }
+
+/* Specific Component Styling */
+.col-span-1 { grid-column: span 1; }
+.col-span-2 { grid-column: span 2; }
+
+/* Workflow / Kanban */
+.workflow-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+.kanban-col { background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: 6px; }
+.kanban-col h3 { font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; }
+.k-card { background: var(--card-bg); padding: 0.5rem; border-radius: 4px; font-size: 0.75rem; border: 1px solid var(--border-color); margin-bottom: 0.4rem; display: flex; justify-content: space-between; align-items: center; }
+
+/* Verse of the Day */
+.verse-card { text-align: center; justify-content: center; padding: 2rem; }
+.verse-card p { font-style: italic; color: var(--text-primary); font-size: 1rem; line-height: 1.5; }
+.verse-card span { display: block; margin-top: 1rem; font-size: 0.75rem; color: var(--accent-main); font-weight: 700; }
+
+/* Notepad */
+.notepad { width: 100%; height: 100%; min-height: 120px; background: transparent; border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); padding: 0.75rem; font-size: 0.85rem; resize: none; outline: none; }
+.notepad:focus { border-color: var(--accent-main); }
+
+/* Progress */
+.prog-item { margin-bottom: 0.75rem; }
+.prog-hdr { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.25rem; }
+.prog-bar { height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent-main); }
+
+/* Badges */
+.badge { font-size: 0.6rem; font-weight: 700; padding: 0.2rem 0.4rem; border-radius: 4px; text-transform: uppercase; }
+.badge-High { background: var(--priority-high-bg); color: var(--priority-high); }
+.badge-Med { background: var(--priority-med-bg); color: var(--priority-med); }
+.badge-Low { background: var(--priority-low-bg); color: var(--priority-low); }
+
+/* Mobile */
+@media (max-width: 1100px) { .dashboard-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .dashboard-grid { grid-template-columns: 1fr; } .header { flex-direction: column; align-items: flex-start; gap: 1rem; } }
